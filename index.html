@@ -64,11 +64,11 @@
   .hero .browser-mock .bar span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
   .hero .browser-mock .lines { padding: 6px 12px; display: flex; flex-direction: column; gap: 8px; }
   .hero .browser-mock .lines span { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.2); }
-  .hero .phone-mock { position: absolute; bottom: 26%; right: 9vw; width: 46px; height: 88px; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); pointer-events: none; }
+  .hero .phone-mock { display: none; position: absolute; bottom: 26%; right: 9vw; width: 46px; height: 88px; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); pointer-events: none; }
   .hero .phone-mock::after { content: ""; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.35); }
   @media (max-width: 640px) { .hero .shape, .hero .browser-mock, .hero .phone-mock { display: none; } }
   .hero-inner { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(24px,4vw,60px); width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(100px,12vh,140px) clamp(20px,6vw,72px) clamp(60px,8vh,100px); }
-  .hero-text { flex: 0 1 620px; max-width: 620px; }
+  .hero-text { flex: 1 1 440px; max-width: 620px; }
   .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; margin-bottom: 18px; }
   .hero h1 { font-size: clamp(2.4rem,6.4vw,4.8rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; max-width: 14ch; }
   .hero p.desc { margin-top: 22px; max-width: 42ch; font-size: clamp(1rem,1.3vw,1.18rem); line-height: 1.6; opacity: 0.9; }
@@ -76,8 +76,13 @@
   .tags span { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.18); }
   .cta { display: inline-flex; margin-top: 32px; font-size: 0.95rem; font-weight: 600; padding: 16px 30px; border-radius: 999px; background: #fff; color: var(--red-hero); box-shadow: 0 16px 34px -14px rgba(0,0,0,0.45); transition: transform 0.2s; }
   .cta:hover { transform: translateY(-2px); opacity: 1; }
-  .hero-photo { flex: 0 1 520px; min-width: 260px; display: flex; justify-content: center; }
-  .hero-photo img { width: 100%; max-width: 520px; filter: drop-shadow(0 32px 60px rgba(0,0,0,0.35)); }
+  .hero-inner:has(.hero-photo) { max-width: 1320px; min-height: 100vh; padding-bottom: 0; }
+  .hero-photo { flex: 10 1 320px; max-width: min(520px, 68vh); align-self: flex-end; position: relative; aspect-ratio: 433 / 532; }
+  .hero-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+  .hero-photo .blob { position: absolute; left: 6%; bottom: 0; width: 96%; height: 72%; fill: var(--red-hero); }
+  .hero-photo .spark { position: absolute; left: 24%; top: 15%; width: 13%; fill: none; stroke: var(--red-hero); stroke-width: 5; stroke-linecap: round; }
+  @media (max-width: 640px) { .hero-photo { flex: 0 0 min(100%, 340px); } }
+  @media (min-width: 900px) { .hero-inner:has(.hero-photo) { padding-left: max(120px, 9vw); } }
   .scroll-hint { position: absolute; bottom: 28px; left: 0; right: 0; z-index: 2; text-align: center; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; animation: bounce 2s ease-in-out infinite; }
 
   /* SOBRE MI */
@@ -229,12 +234,19 @@
     <div class="phone-mock" data-parallax="1.1"></div>
   </div>
   <div class="hero-inner">
-    <div class="hero-text" style="width: 649px; height: 423px">
+    <div class="hero-text">
       <p class="kicker">Portafolio personal</p>
       <h1>Hola, soy Adán de Jesús Moo Lugo</h1>
       <p class="desc">Desarrollador Full Stack Semi Senior con 4 años de experiencia construyendo aplicaciones de punta a punta: interfaz, lógica de negocio y bases de datos.</p>
       <div class="tags"><span>React</span><span>Astro</span><span>Go</span><span>SQL Server</span></div>
       <a class="cta" href="mailto:adanlug27@gmail.com">Hablemos</a>
+    </div>
+    <div class="hero-photo">
+      <svg class="blob" viewBox="0 0 360 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M120 30 C128 12 142 4 162 4 L318 4 C345 4 360 22 355 48 L300 400 L20 400 C6 400 -1 390 3 376 Z" />
+      </svg>
+      <svg class="spark" viewBox="0 0 50 50" aria-hidden="true"><path d="M30 6 L36 20 M10 20 L25 29 M6 42 L20 43" /></svg>
+      <img src="pictures/inicio/adan.png?v=2" alt="Adán de Jesús Moo Lugo" width="433" height="532" />
     </div>
   </div>
   <div class="scroll-hint">Desliza para explorar ↓</div>
