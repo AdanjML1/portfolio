@@ -643,7 +643,11 @@
     skillDots.forEach((d, i) => d.classList.toggle('on', i === idx));
   }
   function jumpToSkill(i) {
-    cards[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const card = cards[i];
+    if (!card) return;
+    // Mueve solo el carrusel: scrollIntoView también desplazaba la página.
+    const offset = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollBy({ left: offset - (track.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
   }
   skillDots.forEach((d) => {
     d.addEventListener('click', () => jumpToSkill(parseInt(d.dataset.skill, 10)));
@@ -657,14 +661,23 @@
   }, { root: track, threshold: [0.6] });
   cards.forEach((c) => skillIO.observe(c));
 
+  let pausedByUser = false;
+  function setPlaying(on) {
+    playBtn.classList.toggle('playing', on);
+    clearInterval(autoplayTimer);
+    if (on) autoplayTimer = setInterval(() => jumpToSkill((skillIndex + 1) % cards.length), 3200);
+  }
   playBtn.addEventListener('click', () => {
-    const playing = playBtn.classList.toggle('playing');
-    if (playing) {
-      autoplayTimer = setInterval(() => jumpToSkill((skillIndex + 1) % cards.length), 3200);
-    } else {
-      clearInterval(autoplayTimer);
-    }
+    const playing = playBtn.classList.contains('playing');
+    pausedByUser = playing;
+    setPlaying(!playing);
   });
+  // Arranca al verse el carrusel, salvo pausa manual o "reducir movimiento".
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([entry]) => {
+      if (!pausedByUser) setPlaying(entry.isIntersecting);
+    }, { threshold: 0.4 }).observe(track);
+  }
 })();
 </script>
 </body>
