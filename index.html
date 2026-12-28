@@ -198,6 +198,8 @@
   .exp-card .tags span { font-size: 0.65rem; padding: 6px 12px; background: rgba(255,255,255,0.1); }
   .exp-card.current { flex-basis: 100%; }
   @media (min-width: 900px) { .exp-card.current { flex-direction: row; align-items: center; } .exp-card.current .img-wrap { flex: 0 0 50%; } .exp-card.current .body { flex: 1; } }
+  .exp-card p.role { opacity: 1; font-weight: 600; }
+  .exp-card p.role + p { margin-top: 6px; }
   .exp-card .discover { display: inline-block; margin-top: 18px; font-size: 0.82rem; font-weight: 600; }
 
   /* CONTACTO */
@@ -422,38 +424,12 @@
           <path d="M520 190 L556 152 L584 170 L634 112 M606 112 H634 V140" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
         </svg></div>
         <div class="body">
-          <p class="tag-label" style="color: var(--red-label);">Empleo actual · 2026 – presente</p>
+          <p class="tag-label" style="color: var(--red-label);">Empleo actual · Dic 2025 – actualidad</p>
           <h3>PAISA-dreams</h3>
-          <p>Desarrollo de soluciones fintech.</p>
-          <div class="tags"><span>Fintech</span><span>Desarrollo</span></div>
+          <p class="role">Desarrollador Full Stack</p>
+          <p>Plataformas para créditos financieros, integraciones con STP, pagos automatizados, dispersiones y estadísticas.</p>
+          <div class="tags"><span>Fintech</span><span>TypeScript</span><span>Next.js</span><span>shadcn/ui</span><span>Encore</span><span>Botmaker</span></div>
           <a class="discover" style="color: var(--red-label);" href="mailto:adanlug27@gmail.com?subject=PAISA-dreams">Preguntar por este proyecto →</a>
-        </div>
-      </div>
-      <div class="exp-card">
-        <div class="img-wrap" style="background: var(--red-front);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un sitio web con señal de internet">
-          <circle cx="600" cy="60" r="150" fill="rgba(255,255,255,0.08)" />
-          <rect x="110" y="80" width="390" height="280" rx="22" fill="#faf5ef" />
-          <circle cx="140" cy="110" r="7" fill="#d9643c" />
-          <circle cx="164" cy="110" r="7" fill="#d9643c" />
-          <circle cx="188" cy="110" r="7" fill="#d9643c" />
-          <rect x="140" y="145" width="200" height="22" rx="11" fill="#14110f" />
-          <rect x="140" y="185" width="300" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
-          <rect x="140" y="210" width="250" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
-          <rect x="140" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.35)" />
-          <rect x="255" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.55)" />
-          <rect x="370" y="255" width="100" height="70" rx="12" fill="#d9643c" />
-          <circle cx="520" cy="310" r="92" fill="#14110f" />
-          <circle cx="520" cy="345" r="11" fill="#fff" />
-          <path d="M498 323 Q520 306.5 542 323" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M478 303 Q520 271.5 562 303" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M458 283 Q520 236.5 582 283" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg></div>
-        <div class="body">
-          <p class="tag-label" style="color: var(--red-front);">Freelance</p>
-          <h3>Ginanet World</h3>
-          <p>Sitio web para una microempresa de servicios de internet, cuidando SEO y experiencia de usuario.</p>
-          <div class="tags"><span>Web</span><span>SEO</span><span>UX</span></div>
-          <a class="discover" style="color: var(--red-front);" href="mailto:adanlug27@gmail.com?subject=GinanetWorld">Preguntar por este proyecto →</a>
         </div>
       </div>
       <div class="exp-card">
@@ -471,10 +447,11 @@
           <path d="M50 278 H84 M34 302 H78" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         </svg></div>
         <div class="body">
-          <p class="tag-label" style="color: var(--red-label);">Empleo</p>
+          <p class="tag-label" style="color: var(--red-label);">Empleo · Nov 2024 – Nov 2025</p>
           <h3>Autocar Cancún</h3>
-          <p>Aplicación a medida para un negocio automotriz, con lógica de negocio en Go y SQL Server como motor de base de datos.</p>
-          <div class="tags"><span>Go</span><span>SQL Server</span><span>Full Stack</span></div>
+          <p class="role">Desarrollador de software</p>
+          <p>Software de cortes de caja, inventarios, contabilidad y Recursos Humanos. También mantenimiento de aplicaciones .NET y C# para Windows y de sus instaladores.</p>
+          <div class="tags"><span>Go</span><span>SQL Server</span><span>.NET</span><span>C#</span><span>Windows</span></div>
           <a class="discover" style="color: var(--red-label);" href="mailto:adanlug27@gmail.com?subject=Autocar%20Canc%C3%BAn">Preguntar por este proyecto →</a>
         </div>
       </div>
@@ -502,11 +479,39 @@
           <path d="M530 318 L540 328 L559 308" fill="none" stroke="#6f1f22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg></div>
         <div class="body">
-          <p class="tag-label" style="color: var(--red-front);">Empleo</p>
+          <p class="tag-label" style="color: var(--red-front);">Empleo · Ene 2023 – Oct 2024</p>
           <h3>Universidad Aztlán campus Cancún</h3>
-          <p>Test vocacional para estudiantes, pensado como embudo de ventas y como herramienta para identificar habilidades de los aspirantes. Incluye su sitio web, administración de redes y la plataforma Moodle (Suni Scholar).</p>
+          <p class="role">Soporte técnico de redes y software</p>
+          <p>Desarrollé dos proyectos: una herramienta de orientación vocacional para prospectos, con embudo de ventas, y un sistema de asignación de horarios a docentes. Además, su sitio web y la plataforma Moodle (Suni Scholar).</p>
           <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Moodle</span><span>Redes</span></div>
           <a class="discover" style="color: var(--red-front);" href="mailto:adanlug27@gmail.com?subject=Universidad%20Aztl%C3%A1n">Preguntar por este proyecto →</a>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="img-wrap" style="background: var(--red-front);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un sitio web con señal de internet">
+          <circle cx="600" cy="60" r="150" fill="rgba(255,255,255,0.08)" />
+          <rect x="110" y="80" width="390" height="280" rx="22" fill="#faf5ef" />
+          <circle cx="140" cy="110" r="7" fill="#d9643c" />
+          <circle cx="164" cy="110" r="7" fill="#d9643c" />
+          <circle cx="188" cy="110" r="7" fill="#d9643c" />
+          <rect x="140" y="145" width="200" height="22" rx="11" fill="#14110f" />
+          <rect x="140" y="185" width="300" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
+          <rect x="140" y="210" width="250" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
+          <rect x="140" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.35)" />
+          <rect x="255" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.55)" />
+          <rect x="370" y="255" width="100" height="70" rx="12" fill="#d9643c" />
+          <circle cx="520" cy="310" r="92" fill="#14110f" />
+          <circle cx="520" cy="345" r="11" fill="#fff" />
+          <path d="M498 323 Q520 306.5 542 323" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M478 303 Q520 271.5 562 303" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M458 283 Q520 236.5 582 283" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="body">
+          <p class="tag-label" style="color: var(--red-front);">Freelance</p>
+          <h3>Ginanet World</h3>
+          <p>Sitio web para una microempresa de servicios de internet, cuidando SEO y experiencia de usuario.</p>
+          <div class="tags"><span>Web</span><span>SEO</span><span>UX</span></div>
+          <a class="discover" style="color: var(--red-front);" href="mailto:adanlug27@gmail.com?subject=GinanetWorld">Preguntar por este proyecto →</a>
         </div>
       </div>
       <div class="exp-card">
