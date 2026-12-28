@@ -206,6 +206,17 @@
   .contact-links a:hover { background: #fff; color: var(--ink); opacity: 1; }
   .contact-foot { margin-top: clamp(60px,10vh,100px); font-size: 0.75rem; opacity: 0.4; }
 
+  .contact-inner { position: relative; z-index: 1; }
+  .contact-spark { display: block; width: 44px; margin-bottom: 8px; fill: none; stroke: var(--red-hero); stroke-width: 5; stroke-linecap: round; }
+  .contact-slant { position: absolute; right: -90px; bottom: 0; width: 280px; height: 440px; fill: var(--red-hero); pointer-events: none; }
+  .services { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+  .service { padding: 22px 24px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+  .service h3 { font-size: 1.02rem; font-weight: 700; }
+  .contact .service p { margin-top: 8px; font-size: 0.9rem; line-height: 1.55; }
+  .contact-links a.primary { background: var(--red-hero); border-color: var(--red-hero); }
+  .contact-links a.primary:hover { background: #fff; border-color: #fff; color: var(--red-hero); }
+  @media (max-width: 1300px) { .contact-slant { display: none; } }
+
   [data-parallax] { will-change: transform; }
 
   @media (max-width: 640px) {
@@ -499,13 +510,20 @@
 </section>
 
 <section id="contact" class="contact">
+  <svg class="contact-slant" viewBox="0 0 280 440" aria-hidden="true"><path d="M110 26 Q116 4 140 4 H252 Q282 4 276 32 L190 440 H16 Q-4 440 2 420 Z" /></svg>
   <div class="contact-inner">
+    <svg class="contact-spark" viewBox="0 0 50 50" aria-hidden="true"><path d="M30 6 L36 20 M10 20 L25 29 M6 42 L20 43" /></svg>
     <p class="kicker" style="opacity:0.55;">Contacto</p>
     <h2>Hablemos de tu próximo proyecto.</h2>
-    <p>Estoy disponible para freelance y colaboraciones. Escríbeme y platicamos sobre tu idea, sin compromiso.</p>
+    <p>¿Tienes una idea o un sistema que mejorar? Cuéntame qué necesitas y vemos cómo resolverlo. Disponible para freelance y tiempo completo, desde Cancún o en remoto.</p>
+    <div class="services">
+      <div class="service"><h3>Sitios web y landing pages</h3><p>Páginas para presentar tu negocio, cuidando SEO y experiencia de usuario.</p></div>
+      <div class="service"><h3>Aplicaciones a la medida</h3><p>Sistemas con su interfaz, lógica de negocio y base de datos.</p></div>
+      <div class="service"><h3>Nube y despliegues</h3><p>Contenedores, CI/CD y publicación en AWS o Azure.</p></div>
+    </div>
     <div class="contact-links">
+      <a class="primary" href="https://wa.me/529881094076" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
       <a href="mailto:adanlug27@gmail.com">Email</a>
-      <a href="https://wa.me/529881094076" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="https://github.com/AdanjML1" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <p class="contact-foot">© 2026 Adán de Jesús Moo Lugo</p>
