@@ -177,7 +177,7 @@
   .exp-grid { display: flex; flex-wrap: wrap; gap: clamp(24px,3vw,40px); }
   .exp-card { flex: 1 1 480px; min-width: 280px; background: #1c1815; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
   .exp-card .img-wrap { width: 100%; aspect-ratio: 16/10; overflow: hidden; }
-  .exp-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .exp-card .img-wrap svg { display: block; width: 100%; height: 100%; }
   .exp-card .body { padding: 28px 30px 32px; }
   .exp-card .tag-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .exp-card h3 { margin-top: 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
@@ -380,7 +380,24 @@
     <h2>Proyectos freelance que me han dejado aprendizaje real.</h2>
     <div class="exp-grid">
       <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/ginanet-main/700/440" alt="Ginanet World" /></div>
+        <div class="img-wrap" style="background: var(--red-front);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un sitio web con señal de internet">
+          <circle cx="600" cy="60" r="150" fill="rgba(255,255,255,0.08)" />
+          <rect x="110" y="80" width="390" height="280" rx="22" fill="#faf5ef" />
+          <circle cx="140" cy="110" r="7" fill="#d9643c" />
+          <circle cx="164" cy="110" r="7" fill="#d9643c" />
+          <circle cx="188" cy="110" r="7" fill="#d9643c" />
+          <rect x="140" y="145" width="200" height="22" rx="11" fill="#14110f" />
+          <rect x="140" y="185" width="300" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
+          <rect x="140" y="210" width="250" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
+          <rect x="140" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.35)" />
+          <rect x="255" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.55)" />
+          <rect x="370" y="255" width="100" height="70" rx="12" fill="#d9643c" />
+          <circle cx="520" cy="310" r="92" fill="#14110f" />
+          <circle cx="520" cy="345" r="11" fill="#fff" />
+          <path d="M498 323 Q520 306.5 542 323" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M478 303 Q520 271.5 562 303" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M458 283 Q520 236.5 582 283" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
         <div class="body">
           <p class="tag-label" style="color: var(--red-front);">Freelance</p>
           <h3>Ginanet World</h3>
@@ -390,7 +407,19 @@
         </div>
       </div>
       <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/autocar-main/700/440" alt="Autocar Cancún" /></div>
+        <div class="img-wrap" style="background: var(--red-hero);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un automóvil y una base de datos">
+          <circle cx="120" cy="70" r="130" fill="rgba(255,255,255,0.08)" />
+          <rect x="0" y="350" width="700" height="90" rx="0" fill="rgba(20,17,15,0.25)" />
+          <path d="M110 320 L110 268 Q112 248 138 243 L182 235 L232 182 Q242 172 258 172 L362 172 Q380 172 392 184 L440 236 L490 246 Q520 252 520 280 L520 320 Z" fill="#faf5ef"/>
+          <path d="M244 192 L304 192 L304 234 L204 234 Z" fill="#b8262c"/>
+          <path d="M322 192 L370 192 L412 234 L322 234 Z" fill="#b8262c"/>
+          <circle cx="196" cy="322" r="42" fill="#14110f" /><circle cx="196" cy="322" r="16" fill="#faf5ef" />
+          <circle cx="432" cy="322" r="42" fill="#14110f" /><circle cx="432" cy="322" r="16" fill="#faf5ef" />
+          <path d="M548 100 v110 a46 16 0 0 0 92 0 v-110" fill="rgba(255,255,255,0.22)"/>
+          <ellipse cx="594" cy="100" rx="46" ry="16" fill="#fff"/>
+          <path d="M548 138 a46 16 0 0 0 92 0 M548 176 a46 16 0 0 0 92 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 278 H84 M34 302 H78" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
         <div class="body">
           <p class="tag-label" style="color: var(--red-hero);">Empleo</p>
           <h3>Autocar Cancún</h3>
@@ -400,7 +429,28 @@
         </div>
       </div>
       <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/aztlan-vocacional/700/440" alt="Universidad Aztlán — Test vocacional" /></div>
+        <div class="img-wrap" style="background: var(--red-back);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un test vocacional y un embudo">
+          <circle cx="620" cy="380" r="150" fill="rgba(255,255,255,0.06)" />
+          <rect x="80" y="60" width="330" height="320" rx="22" fill="#faf5ef" />
+          <rect x="112" y="96" width="210" height="20" rx="10" fill="#14110f" />
+          <rect x="108" y="142" width="274" height="44" rx="22" fill="rgba(20,17,15,0.07)" />
+          <circle cx="132" cy="164" r="11" fill="none" stroke="rgba(20,17,15,0.35)" stroke-width="3"/>
+          <rect x="158" y="159" width="150" height="10" rx="5" fill="rgba(20,17,15,0.3)" />
+          <rect x="108" y="198" width="274" height="44" rx="22" fill="#d9643c" />
+          <circle cx="132" cy="220" r="11" fill="#fff" />
+          <rect x="158" y="215" width="180" height="10" rx="5" fill="#fff" />
+          <rect x="108" y="254" width="274" height="44" rx="22" fill="rgba(20,17,15,0.07)" />
+          <circle cx="132" cy="276" r="11" fill="none" stroke="rgba(20,17,15,0.35)" stroke-width="3"/>
+          <rect x="158" y="271" width="120" height="10" rx="5" fill="rgba(20,17,15,0.3)" />
+          <rect x="108" y="310" width="274" height="44" rx="22" fill="rgba(20,17,15,0.07)" />
+          <circle cx="132" cy="332" r="11" fill="none" stroke="rgba(20,17,15,0.35)" stroke-width="3"/>
+          <rect x="158" y="327" width="165" height="10" rx="5" fill="rgba(20,17,15,0.3)" />
+          <path d="M448 110 H640 L622 152 H466 Z" fill="#faf5ef"/>
+          <path d="M472 166 H616 L598 208 H490 Z" fill="#e8a07c"/>
+          <path d="M496 222 H592 L574 264 H514 Z" fill="#d9643c"/>
+          <circle cx="544" cy="318" r="30" fill="#fff" />
+          <path d="M530 318 L540 328 L559 308" fill="none" stroke="#6f1f22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
         <div class="body">
           <p class="tag-label" style="color: var(--red-front);">Empleo</p>
           <h3>Universidad Aztlán campus Cancún</h3>
@@ -410,7 +460,18 @@
         </div>
       </div>
       <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/grupo-ibeka/700/440" alt="Grupo IBEKA" /></div>
+        <div class="img-wrap" style="background: #d9643c;"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de una gráfica de crecimiento">
+          <circle cx="90" cy="390" r="170" fill="rgba(255,255,255,0.07)" />
+          <rect x="130" y="280" width="76" height="80" rx="14" fill="rgba(255,255,255,0.3)" />
+          <rect x="232" y="235" width="76" height="125" rx="14" fill="rgba(255,255,255,0.5)" />
+          <rect x="334" y="180" width="76" height="180" rx="14" fill="rgba(255,255,255,0.7)" />
+          <rect x="436" y="120" width="76" height="240" rx="14" fill="#faf5ef" />
+          <path d="M140 232 L270 188 L372 134 L520 70" fill="none" stroke="#14110f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M482 66 L522 68 L508 106" fill="none" stroke="#14110f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="100" y="362" width="450" height="8" rx="4" fill="rgba(255,255,255,0.45)" />
+          <circle cx="600" cy="230" r="34" fill="#14110f" />
+          <path d="M560 330 Q560 276 600 276 Q640 276 640 330 Z" fill="#14110f"/>
+        </svg></div>
         <div class="body">
           <p class="tag-label" style="color: var(--red-collab, #b8262c);">Freelance</p>
           <h3>Grupo IBEKA</h3>
