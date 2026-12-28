@@ -4,8 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Portfolio — Adán de Jesús Moo Lugo</title>
-<meta name="description" content="Portfolio de Adán de Jesús Moo Lugo, Desarrollador Full Stack Jr. — React, Astro, Go y SQL Server." />
+<meta name="description" content="Portfolio de Adán de Jesús Moo Lugo, Desarrollador Full Stack Semi Senior — React, Astro, Go y SQL Server." />
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8262c'/%3E%3Cpath d='M16 50 L32 14 L48 50 M23 38 H41' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,6 +15,7 @@
   :root {
     --ui: "Outfit", system-ui, sans-serif;
     --red-hero: #b8262c;
+    --red-label: #ee6b70;
     --red-front: #d9643c;
     --red-back: #6f1f22;
     --red-collab: #b8262c;
@@ -64,11 +66,11 @@
   .hero .browser-mock .bar span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
   .hero .browser-mock .lines { padding: 6px 12px; display: flex; flex-direction: column; gap: 8px; }
   .hero .browser-mock .lines span { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.2); }
-  .hero .phone-mock { position: absolute; bottom: 26%; right: 9vw; width: 46px; height: 88px; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); pointer-events: none; }
+  .hero .phone-mock { display: none; position: absolute; bottom: 26%; right: 9vw; width: 46px; height: 88px; border-radius: 12px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); pointer-events: none; }
   .hero .phone-mock::after { content: ""; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 18px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.35); }
   @media (max-width: 640px) { .hero .shape, .hero .browser-mock, .hero .phone-mock { display: none; } }
   .hero-inner { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(24px,4vw,60px); width: 100%; max-width: 1200px; margin: 0 auto; padding: clamp(100px,12vh,140px) clamp(20px,6vw,72px) clamp(60px,8vh,100px); }
-  .hero-text { flex: 0 1 620px; max-width: 620px; }
+  .hero-text { flex: 1 1 440px; max-width: 620px; }
   .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; margin-bottom: 18px; }
   .hero h1 { font-size: clamp(2.4rem,6.4vw,4.8rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; max-width: 14ch; }
   .hero p.desc { margin-top: 22px; max-width: 42ch; font-size: clamp(1rem,1.3vw,1.18rem); line-height: 1.6; opacity: 0.9; }
@@ -76,8 +78,13 @@
   .tags span { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.18); }
   .cta { display: inline-flex; margin-top: 32px; font-size: 0.95rem; font-weight: 600; padding: 16px 30px; border-radius: 999px; background: #fff; color: var(--red-hero); box-shadow: 0 16px 34px -14px rgba(0,0,0,0.45); transition: transform 0.2s; }
   .cta:hover { transform: translateY(-2px); opacity: 1; }
-  .hero-photo { flex: 0 1 520px; min-width: 260px; display: flex; justify-content: center; }
-  .hero-photo img { width: 100%; max-width: 520px; filter: drop-shadow(0 32px 60px rgba(0,0,0,0.35)); }
+  .hero-inner:has(.hero-photo) { max-width: 1320px; min-height: 100vh; padding-bottom: 0; }
+  .hero-photo { flex: 10 1 320px; max-width: min(520px, 68vh); align-self: flex-end; position: relative; aspect-ratio: 433 / 532; }
+  .hero-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+  .hero-photo .blob { position: absolute; left: 6%; bottom: 0; width: 96%; height: 72%; fill: var(--red-hero); }
+  .hero-photo .spark { position: absolute; left: 24%; top: 15%; width: 13%; fill: none; stroke: var(--red-hero); stroke-width: 5; stroke-linecap: round; }
+  @media (max-width: 640px) { .hero-photo { flex: 0 0 min(100%, 340px); } }
+  @media (min-width: 900px) { .hero-inner:has(.hero-photo) { padding-left: max(120px, 9vw); } }
   .scroll-hint { position: absolute; bottom: 28px; left: 0; right: 0; z-index: 2; text-align: center; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; animation: bounce 2s ease-in-out infinite; }
 
   /* SOBRE MI */
@@ -98,6 +105,16 @@
   .about-extra .col li { font-size: 0.95rem; line-height: 1.5; padding-left: 18px; position: relative; }
   .about-extra .col li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--red-hero); }
   .about-extra .col li .sub { display: block; font-size: 0.82rem; opacity: 0.6; margin-top: 2px; }
+
+  .about-deco { position: absolute; pointer-events: none; z-index: 0; }
+  .about-dots { top: 7%; left: -20px; width: 110px; height: 110px; background-image: radial-gradient(var(--red-hero) 2.5px, transparent 3px); background-size: 22px 22px; opacity: 0.3; }
+  .about-ring { left: -70px; top: 46%; width: 180px; aspect-ratio: 1; border-radius: 50%; border: 26px solid var(--red-front); opacity: 0.16; }
+  .about-slant { right: -40px; bottom: 6%; width: 190px; height: 230px; fill: var(--red-hero); opacity: 0.12; }
+  .about-spark { display: block; width: 44px; margin-bottom: 8px; fill: none; stroke: var(--red-hero); stroke-width: 5; stroke-linecap: round; }
+  .facts .fact { display: flex; align-items: center; gap: 18px; }
+  .fact-icon { flex: 0 0 48px; height: 48px; padding: 12px; border-radius: 14px; background: var(--red-hero); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .about-extra .col { padding: 26px 28px; border-radius: 22px; background: #fff; box-shadow: 0 20px 44px -28px rgba(20,17,15,0.25); }
+  @media (max-width: 640px) { .about-dots, .about-ring, .about-slant { display: none; } }
 
   /* HABILIDADES */
   .skills { background: #0d0b09; color: #fff; padding: clamp(90px,12vh,120px) 0 clamp(60px,7vh,90px); display: flex; flex-direction: column; }
@@ -122,38 +139,7 @@
   .card-infra { background: var(--red-infra); }
   .card-infra .skill-visual { background: rgba(255,255,255,0.06); }
 
-  .code-mock { width: 100%; max-width: 340px; background: rgba(20,17,15,0.92); border-radius: 14px; padding: 16px 18px; box-shadow: 0 20px 40px -18px rgba(0,0,0,0.35); }
-  .code-mock .chrome { display: flex; gap: 6px; margin-bottom: 16px; }
-  .code-mock .chrome span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); }
-  .code-mock .chrome span:nth-child(2) { background: rgba(255,255,255,0.35); }
-  .code-mock .chrome span:nth-child(3) { background: rgba(255,255,255,0.2); }
-  .code-mock .lines { display: flex; flex-direction: column; gap: 9px; }
-  .code-mock .lines span { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.25); }
-  .code-mock .lines span:first-child { background: var(--red-front); width: 70%; }
-  .code-mock .lines span:nth-child(2) { width: 92%; }
-  .code-mock .lines span:nth-child(3) { width: 55%; }
-  .code-mock .lines span:nth-child(4) { width: 80%; background: rgba(255,255,255,0.15); }
-
-  .server-mock { width: 100%; max-width: 220px; display: flex; flex-direction: column; gap: 10px; }
-  .server-mock .row { height: 34px; border-radius: 8px; background: rgba(255,255,255,0.14); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
-  .server-mock .row .status { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
-  .server-mock .row:first-child .status { background: #e8a07c; }
-  .server-mock .row .bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.3); }
-
-  .commit-mock { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
-  .commit-mock .row { display: flex; align-items: center; gap: 12px; }
-  .commit-mock .row .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; flex-shrink: 0; }
-  .commit-mock .row.sub { padding-left: 22px; }
-  .commit-mock .row.sub .dot { width: 8px; height: 8px; background: rgba(255,255,255,0.6); }
-  .commit-mock .row.sub2 { padding-left: 44px; }
-  .commit-mock .row .bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.55); }
-  .commit-mock .row.sub .bar, .commit-mock .row.sub2 .bar { background: rgba(255,255,255,0.35); }
-
-  .cloud-mock { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .cloud-mock .pill { padding: 8px 22px; border-radius: 999px; background: rgba(255,255,255,0.18); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .cloud-mock .boxes { display: flex; gap: 12px; }
-  .cloud-mock .boxes span { width: 44px; height: 44px; border-radius: 10px; background: rgba(255,255,255,0.16); position: relative; }
-  .cloud-mock .boxes span::after { content: ""; position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+  .skill-visual svg { display: block; width: 100%; max-width: 440px; height: auto; max-height: 100%; }
 
   .skill-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(28px,4vh,40px); }
   .skill-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.3); border: none; cursor: pointer; padding: 0; transition: width 0.25s, background 0.25s; }
@@ -172,13 +158,21 @@
   .exp-grid { display: flex; flex-wrap: wrap; gap: clamp(24px,3vw,40px); }
   .exp-card { flex: 1 1 480px; min-width: 280px; background: #1c1815; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
   .exp-card .img-wrap { width: 100%; aspect-ratio: 16/10; overflow: hidden; }
-  .exp-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .exp-card .img-wrap svg { display: block; width: 100%; height: 100%; }
   .exp-card .body { padding: 28px 30px 32px; }
   .exp-card .tag-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .exp-card h3 { margin-top: 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
   .exp-card p { margin-top: 12px; font-size: 0.95rem; line-height: 1.6; opacity: 0.75; }
   .exp-card .tags { margin-top: 16px; }
   .exp-card .tags span { font-size: 0.65rem; padding: 6px 12px; background: rgba(255,255,255,0.1); }
+  @media (min-width: 900px) {
+    .exp-card { flex-basis: 100%; flex-direction: row; }
+    .exp-card .img-wrap { flex: 0 0 50%; width: 50%; aspect-ratio: auto; min-height: 300px; position: relative; }
+    .exp-card .img-wrap svg { position: absolute; inset: 0; overflow: visible; }
+    .exp-card .body { flex: 1; align-self: center; }
+  }
+  .exp-card p.role { opacity: 1; font-weight: 600; }
+  .exp-card p.role + p { margin-top: 6px; }
   .exp-card .discover { display: inline-block; margin-top: 18px; font-size: 0.82rem; font-weight: 600; }
 
   /* CONTACTO */
@@ -191,11 +185,23 @@
   .contact-links a:hover { background: #fff; color: var(--ink); opacity: 1; }
   .contact-foot { margin-top: clamp(60px,10vh,100px); font-size: 0.75rem; opacity: 0.4; }
 
+  .contact-inner { position: relative; z-index: 1; }
+  .contact-spark { display: block; width: 44px; margin-bottom: 8px; fill: none; stroke: var(--red-hero); stroke-width: 5; stroke-linecap: round; }
+  .contact-slant { position: absolute; right: -90px; bottom: 0; width: 280px; height: 440px; fill: var(--red-hero); pointer-events: none; }
+  .services { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 14px; }
+  .service { padding: 22px 24px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+  .service h3 { font-size: 1.02rem; font-weight: 700; }
+  .contact .service p { margin-top: 8px; font-size: 0.9rem; line-height: 1.55; }
+  .contact-links a.primary { background: var(--red-hero); border-color: var(--red-hero); }
+  .contact-links a.primary:hover { background: #fff; border-color: #fff; color: var(--red-hero); }
+  @media (max-width: 1300px) { .contact-slant { display: none; } }
+
   [data-parallax] { will-change: transform; }
 
   @media (max-width: 640px) {
     .dotnav { display: none; }
   }
+  @media (max-width: 420px) { .dock { gap: 4px; padding: 6px; } .dock a { padding: 9px 11px; letter-spacing: 0; } }
 </style>
 </head>
 <body>
@@ -212,8 +218,9 @@
 
 <div class="dock">
   <a href="mailto:adanlug27@gmail.com">Email</a>
-  <a href="tel:+529881094076">Teléfono</a>
+  <a href="https://wa.me/529881094076" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   <a href="https://github.com/AdanjML1" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a href="https://www.linkedin.com/in/ad%C3%A1n-m-lugo-16a170312" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </div>
 
 <section id="hero" class="hero" style="background-color: #000000">
@@ -229,12 +236,19 @@
     <div class="phone-mock" data-parallax="1.1"></div>
   </div>
   <div class="hero-inner">
-    <div class="hero-text" style="width: 649px; height: 423px">
+    <div class="hero-text">
       <p class="kicker">Portafolio personal</p>
       <h1>Hola, soy Adán de Jesús Moo Lugo</h1>
-      <p class="desc">Desarrollador Full Stack Jr. con 2 años de experiencia construyendo aplicaciones de punta a punta: interfaz, lógica de negocio y bases de datos.</p>
-      <div class="tags"><span>React</span><span>Astro</span><span>Go</span><span>SQL Server</span></div>
+      <p class="desc">Desarrollador Full Stack Semi Senior con 4 años de experiencia construyendo aplicaciones de punta a punta: interfaz, lógica de negocio y bases de datos.</p>
+      <div class="tags"><span>React</span><span>Astro</span><span>TypeScript</span><span>Go</span><span>SQL Server</span><span>AWS</span><span>Azure</span></div>
       <a class="cta" href="mailto:adanlug27@gmail.com">Hablemos</a>
+    </div>
+    <div class="hero-photo">
+      <svg class="blob" viewBox="0 0 360 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M120 30 C128 12 142 4 162 4 L318 4 C345 4 360 22 355 48 L300 400 L20 400 C6 400 -1 390 3 376 Z" />
+      </svg>
+      <svg class="spark" viewBox="0 0 50 50" aria-hidden="true"><path d="M30 6 L36 20 M10 20 L25 29 M6 42 L20 43" /></svg>
+      <img src="pictures/inicio/adan.png?v=2" alt="Adán de Jesús Moo Lugo" width="433" height="532" />
     </div>
   </div>
   <div class="scroll-hint">Desliza para explorar ↓</div>
@@ -242,16 +256,20 @@
 
 <section id="about" class="about">
   <div class="about-shape" data-parallax="0.8"></div>
+  <div class="about-deco about-dots" aria-hidden="true"></div>
+  <div class="about-deco about-ring" aria-hidden="true"></div>
+  <svg class="about-deco about-slant" viewBox="0 0 190 230" aria-hidden="true"><path d="M70 14 Q76 0 92 0 H172 Q192 0 188 20 L150 230 H12 Q-4 230 2 214 Z" /></svg>
   <div class="about-inner">
     <div class="about-text">
+      <svg class="about-spark" viewBox="0 0 50 50" aria-hidden="true"><path d="M30 6 L36 20 M10 20 L25 29 M6 42 L20 43" /></svg>
       <p class="kicker" style="color: var(--red-hero);">Sobre mí</p>
       <h2>Me gusta construir cosas útiles, de principio a fin.</h2>
-      <p>Llevo dos años metido en proyectos reales para negocios y estudiantes, desde la primera pantalla hasta la última consulta a la base de datos. Me involucro en todo el proceso porque es donde más aprendo — y donde más puedo ayudar.</p>
+      <p>Llevo cuatro años metido en proyectos reales para negocios de distintos sectores (universidades, transporte urbano, RH y fintech), desde la primera pantalla hasta la última consulta a la base de datos. Me involucro en todo el proceso porque es donde más aprendo — y donde más puedo ayudar.</p>
     </div>
     <div class="facts">
-      <div class="fact"><p class="label">Ubicación</p><p class="value">Cancún, México</p></div>
-      <div class="fact"><p class="label">Enfoque</p><p class="value">Full Stack — interfaz, lógica y datos</p></div>
-      <div class="fact"><p class="label">Disponibilidad</p><p class="value">Freelance y tiempo completo</p></div>
+      <div class="fact"><svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><p class="label">Ubicación</p><p class="value">Cancún, México</p></div></div>
+      <div class="fact"><svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg><div><p class="label">Enfoque</p><p class="value">Full Stack — interfaz, lógica y datos</p></div></div>
+      <div class="fact"><svg class="fact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4"/></svg><div><p class="label">Disponibilidad</p><p class="value">Freelance y tiempo completo</p></div></div>
     </div>
   </div>
 
@@ -260,7 +278,7 @@
       <h3>Formación académica</h3>
       <ul>
         <li>Ingeniería en Desarrollo y Gestión de Software Multiplataforma<span class="sub">Universidad Tecnológica del Centro — Izamal, Yucatán, México (2020–2024)</span></li>
-        <li>Maestría en DevOps<span class="sub">Universidad Internacional de La Rioja (UNIR)</span></li>
+        <li>Maestría en DevOps<span class="sub">Universidad Internacional de La Rioja (UNIR) (2024–2026)</span></li>
       </ul>
     </div>
     <div class="col">
@@ -271,8 +289,8 @@
         <li>Programación en Python</li>
         <li>Diplomado en Soft Skills y Habilidades Directivas</li>
         <li>Diplomado en Administración, Automatización y Seguridad DevOps</li>
-        <li>Certificación AWS Cloud Practitioner<span class="sub">Preparación y certificación</span></li>
-        <li>Certificación AZ-900<span class="sub">Microsoft Azure Fundamentals</span></li>
+        <li>Certificación AWS Cloud Practitioner<span class="sub">Preparación y certificación · <a href="https://www.credly.com/badges/d855a5f3-aef4-4ba5-9c6c-4c0739f6f0eb/public_url" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">Ver certificado</a></span></li>
+        <li>Curso de preparación AZ-900<span class="sub">Microsoft Azure Fundamentals</span></li>
       </ul>
     </div>
     <div class="col">
@@ -298,12 +316,27 @@
       <p class="kicker2">01 — Frontend</p>
       <h3>Interfaces modernas y responsivas.</h3>
       <p class="desc">HTML5 y Tailwind CSS con frameworks como Astro, React, Vue.js y Next.js.</p>
-      <div class="tags"><span>React</span><span>Next.js</span><span>Astro</span><span>Tailwind CSS</span></div>
+      <div class="tags"><span>React</span><span>Next.js</span><span>Astro</span><span>Tailwind CSS</span><span>shadcn/ui</span></div>
       <div class="skill-visual">
-        <div class="code-mock">
-          <div class="chrome"><span></span><span></span><span></span></div>
-          <div class="lines"><span></span><span></span><span></span><span></span></div>
-        </div>
+        <svg viewBox="0 0 420 220" role="img" aria-label="Ilustración de una interfaz en escritorio y celular">
+          <rect x="10" y="14" width="310" height="192" rx="14" fill="#faf5ef"/>
+          <circle cx="30" cy="32" r="4" fill="#d9643c"/>
+          <circle cx="44" cy="32" r="4" fill="#d9643c"/>
+          <circle cx="58" cy="32" r="4" fill="#d9643c"/>
+          <rect x="26" y="50" width="278" height="52" rx="10" fill="#14110f"/>
+          <rect x="42" y="64" width="130" height="10" rx="5" fill="#faf5ef"/>
+          <rect x="42" y="82" width="90" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+          <rect x="26" y="114" width="86" height="76" rx="10" fill="#d9643c"/>
+          <rect x="122" y="114" width="86" height="76" rx="10" fill="#e8a07c"/>
+          <rect x="218" y="114" width="86" height="76" rx="10" fill="rgba(20,17,15,0.18)"/>
+          <rect x="318" y="54" width="92" height="164" rx="18" fill="#14110f"/>
+          <rect x="326" y="66" width="76" height="140" rx="10" fill="#faf5ef"/>
+          <rect x="334" y="74" width="60" height="34" rx="7" fill="#14110f"/>
+          <rect x="342" y="84" width="34" height="6" rx="3" fill="#faf5ef"/>
+          <rect x="334" y="116" width="60" height="24" rx="6" fill="#d9643c"/>
+          <rect x="334" y="146" width="60" height="24" rx="6" fill="#e8a07c"/>
+          <rect x="334" y="176" width="60" height="22" rx="6" fill="rgba(20,17,15,0.18)"/>
+          </svg>
       </div>
     </div>
 
@@ -311,13 +344,25 @@
       <p class="kicker2" style="opacity:0.6;">02 — Backend</p>
       <h3>APIs y lógica de negocio sólidas.</h3>
       <p class="desc">Go, PHP, Laravel, Express y FastAPI con Python y TypeScript, más gestión de bases de datos SQL Server, MySQL y MariaDB.</p>
-      <div class="tags"><span>Go</span><span>PHP</span><span>Laravel</span><span>Express</span><span>FastAPI</span><span>Python</span><span>TypeScript</span><span>SQL Server</span></div>
+      <div class="tags"><span>Go</span><span>PHP</span><span>Laravel</span><span>Express</span><span>FastAPI</span><span>Python</span><span>TypeScript</span><span>SQL Server</span><span>Encore</span><span>.NET</span><span>C#</span><span>Botmaker</span></div>
       <div class="skill-visual">
-        <div class="server-mock">
-          <div class="row"><span class="status"></span><span class="bar" style="width:60%;"></span></div>
-          <div class="row"><span class="status"></span><span class="bar" style="width:75%;"></span></div>
-          <div class="row"><span class="status"></span><span class="bar" style="width:45%;"></span></div>
-        </div>
+        <svg viewBox="0 0 420 220" role="img" aria-label="Ilustración de una API que responde y guarda en una base de datos">
+          <rect x="10" y="18" width="268" height="184" rx="14" fill="#14110f"/>
+          <rect x="26" y="34" width="56" height="24" rx="7" fill="#d9643c"/>
+          <text x="54" y="51" fill="#14110f" font-size="13" font-weight="600" text-anchor="middle" font-family="ui-monospace, monospace">POST</text>
+          <text x="92" y="51" fill="#faf5ef" font-size="15" font-weight="600" font-family="ui-monospace, monospace">/pagos</text>
+          <path d="M26 72 H262" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="26" y="98" fill="#e8a07c" font-size="14" font-weight="600" font-family="ui-monospace, monospace">201 Created</text>
+          <text x="26" y="124" fill="#faf5ef" font-size="15" font-weight="600" font-family="ui-monospace, monospace">{</text>
+          <text x="42" y="146" fill="#faf5ef" font-size="14" font-weight="600" font-family="ui-monospace, monospace">"id": 1042,</text>
+          <text x="42" y="168" fill="#faf5ef" font-size="14" font-weight="600" font-family="ui-monospace, monospace">"estado": "ok"</text>
+          <text x="26" y="190" fill="#faf5ef" font-size="15" font-weight="600" font-family="ui-monospace, monospace">}</text>
+          <path d="M286 110 H318" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>
+          <path d="M314 101 L324 110 L314 119" fill="none" stroke="#faf5ef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M334 66 v88 a38 13 0 0 0 76 0 v-88" fill="rgba(255,255,255,0.22)"/>
+          <ellipse cx="372" cy="66" rx="38" ry="13" fill="#faf5ef"/>
+          <path d="M334 96 a38 13 0 0 0 76 0 M334 125 a38 13 0 0 0 76 0" fill="none" stroke="#faf5ef" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
       </div>
     </div>
 
@@ -327,12 +372,24 @@
       <p class="desc">Control de versiones, revisión de código y colaboración asincrónica en equipos distribuidos.</p>
       <div class="tags"><span>GitHub</span><span>Git</span><span>Trabajo remoto</span><span>Code Review</span></div>
       <div class="skill-visual">
-        <div class="commit-mock">
-          <div class="row"><span class="dot"></span><span class="bar" style="width:70%;"></span></div>
-          <div class="row sub"><span class="dot"></span><span class="bar" style="width:55%;"></span></div>
-          <div class="row sub2"><span class="dot"></span><span class="bar" style="width:40%;"></span></div>
-          <div class="row"><span class="dot"></span><span class="bar" style="width:65%;"></span></div>
-        </div>
+        <svg viewBox="0 0 420 220" role="img" aria-label="Ilustración de ramas de Git y un pull request aprobado">
+          <path d="M20 164 H400" fill="none" stroke="#faf5ef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M80 164 C112 164 112 72 148 72 H262 C298 72 298 164 330 164" fill="none" stroke="#e8a07c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="164" r="11" fill="#faf5ef"/>
+          <circle cx="80" cy="164" r="11" fill="#faf5ef"/>
+          <circle cx="230" cy="164" r="11" fill="#faf5ef"/>
+          <circle cx="385" cy="164" r="11" fill="#faf5ef"/>
+          <circle cx="160" cy="72" r="11" fill="#e8a07c"/>
+          <circle cx="210" cy="72" r="11" fill="#e8a07c"/>
+          <circle cx="260" cy="72" r="11" fill="#e8a07c"/>
+          <circle cx="330" cy="164" r="16" fill="#14110f" stroke="#faf5ef" stroke-width="5"/>
+          <text x="20" y="200" fill="rgba(255,255,255,0.8)" font-size="14" font-weight="600" font-family="ui-monospace, monospace">main</text>
+          <text x="148" y="48" fill="rgba(255,255,255,0.8)" font-size="14" font-weight="600" font-family="ui-monospace, monospace">feature/pagos</text>
+          <rect x="284" y="16" width="128" height="44" rx="22" fill="#faf5ef"/>
+          <circle cx="308" cy="38" r="12" fill="#b8262c"/>
+          <path d="M302 38 L306 43 L315 33" fill="none" stroke="#faf5ef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="327" y="43" fill="#14110f" font-size="15" font-weight="600">Aprobado</text>
+          </svg>
       </div>
     </div>
 
@@ -342,10 +399,24 @@
       <p class="desc">Contenedores y automatización de CI/CD, con despliegues en la nube.</p>
       <div class="tags"><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>Azure</span></div>
       <div class="skill-visual">
-        <div class="cloud-mock">
-          <span class="pill">Nube</span>
-          <div class="boxes"><span></span><span></span><span></span></div>
-        </div>
+        <svg viewBox="0 0 420 220" role="img" aria-label="Ilustración de un despliegue: compilar, probar y publicar en la nube">
+          <path d="M58 146 H352" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="58" cy="146" r="27" fill="#faf5ef"/>
+          <path d="M48 146 L55 153 L69 138" fill="none" stroke="#b8262c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="58" y="198" fill="#faf5ef" font-size="15" font-weight="600" text-anchor="middle">Build</text>
+          <circle cx="156" cy="146" r="27" fill="#faf5ef"/>
+          <path d="M146 146 L153 153 L167 138" fill="none" stroke="#b8262c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="156" y="198" fill="#faf5ef" font-size="15" font-weight="600" text-anchor="middle">Test</text>
+          <circle cx="254" cy="146" r="27" fill="#faf5ef"/>
+          <path d="M244 146 L251 153 L265 138" fill="none" stroke="#b8262c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="254" y="198" fill="#faf5ef" font-size="15" font-weight="600" text-anchor="middle">Deploy</text>
+          <path d="M330 172 a28 28 0 0 1 -2 -56 a40 40 0 0 1 75 -6 a31 31 0 0 1 -5 62 Z" fill="#d9643c"/>
+          <path d="M368 158 V124 M355 137 L368 124 L381 137" fill="none" stroke="#faf5ef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="368" y="198" fill="#faf5ef" font-size="15" font-weight="600" text-anchor="middle">Nube</text>
+          <rect x="112" y="30" width="196" height="44" rx="12" fill="rgba(255,255,255,0.1)"/>
+          <circle cx="134" cy="52" r="6" fill="#e8a07c"/>
+          <text x="150" y="57" fill="#faf5ef" font-size="15" font-weight="600">Docker · CI/CD</text>
+          </svg>
       </div>
     </div>
   </div>
@@ -365,46 +436,131 @@
 <section id="experience" class="experience">
   <div class="experience-inner">
     <p class="kicker" style="opacity:0.55;">Experiencia laboral</p>
-    <h2>Proyectos freelance que me han dejado aprendizaje real.</h2>
+    <h2>Proyectos y empleos que me han dejado aprendizaje real.</h2>
     <div class="exp-grid">
+      <div class="exp-card current">
+        <div class="img-wrap" style="background: var(--red-hero);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilustración de una tarjeta bancaria, monedas y una gráfica">
+          <circle cx="590" cy="70" r="160" fill="rgba(255,255,255,0.08)" />
+          <rect x="120" y="100" width="350" height="220" rx="24" fill="#faf5ef" />
+          <rect x="120" y="140" width="350" height="44" fill="#14110f" />
+          <rect x="152" y="214" width="62" height="46" rx="9" fill="#d9643c" />
+          <rect x="152" y="280" width="190" height="12" rx="6" fill="rgba(20,17,15,0.3)" />
+          <rect x="380" y="280" width="58" height="12" rx="6" fill="rgba(20,17,15,0.3)" />
+          <circle cx="500" cy="300" r="66" fill="#14110f" />
+          <circle cx="500" cy="300" r="48" fill="none" stroke="#e8a07c" stroke-width="6" />
+          <path d="M518 282 Q500 270 486 282 Q478 296 500 300 Q522 304 514 318 Q500 330 482 318 M500 264 V336" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+          <path d="M520 190 L556 152 L584 170 L634 112 M606 112 H634 V140" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        </svg></div>
+        <div class="body">
+          <p class="tag-label" style="color: var(--red-label);">Empleo actual · Dic 2025 – actualidad</p>
+          <h3>PAISA-dreams</h3>
+          <p class="role">Desarrollador Full Stack</p>
+          <p>Plataformas para créditos financieros, integraciones para pagos automatizados, dispersiones y estadísticas de pagos a tiempo y retrasados.</p>
+          <div class="tags"><span>Fintech</span><span>TypeScript</span><span>Next.js</span><span>shadcn/ui</span><span>Encore</span><span>Botmaker</span></div>
+          <a class="discover" style="color: var(--red-label);" href="mailto:adanlug27@gmail.com?subject=PAISA-dreams">Preguntar por este proyecto →</a>
+        </div>
+      </div>
       <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/ginanet-main/700/440" alt="Ginanet World" /></div>
+        <div class="img-wrap" style="background: var(--red-hero);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilustración de un automóvil y una base de datos">
+          <circle cx="120" cy="70" r="130" fill="rgba(255,255,255,0.08)" />
+          <rect x="-300" y="350" width="1300" height="400" fill="rgba(20,17,15,0.25)" />
+          <path d="M110 320 L110 268 Q112 248 138 243 L182 235 L232 182 Q242 172 258 172 L362 172 Q380 172 392 184 L440 236 L490 246 Q520 252 520 280 L520 320 Z" fill="#faf5ef"/>
+          <path d="M244 192 L304 192 L304 234 L204 234 Z" fill="#b8262c"/>
+          <path d="M322 192 L370 192 L412 234 L322 234 Z" fill="#b8262c"/>
+          <circle cx="196" cy="322" r="42" fill="#14110f" /><circle cx="196" cy="322" r="16" fill="#faf5ef" />
+          <circle cx="432" cy="322" r="42" fill="#14110f" /><circle cx="432" cy="322" r="16" fill="#faf5ef" />
+          <path d="M548 100 v110 a46 16 0 0 0 92 0 v-110" fill="rgba(255,255,255,0.22)"/>
+          <ellipse cx="594" cy="100" rx="46" ry="16" fill="#fff"/>
+          <path d="M548 138 a46 16 0 0 0 92 0 M548 176 a46 16 0 0 0 92 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M50 278 H84 M34 302 H78" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="body">
+          <p class="tag-label" style="color: var(--red-label);">Empleo · Nov 2024 – Nov 2025</p>
+          <h3>Autocar Cancún</h3>
+          <p class="role">Desarrollador de software</p>
+          <p>Software de cortes de caja, inventarios, contabilidad y Recursos Humanos. También mantenimiento de aplicaciones .NET y C# para Windows y de sus instaladores.</p>
+          <div class="tags"><span>Go</span><span>SQL Server</span><span>.NET</span><span>C#</span><span>Windows</span></div>
+          <a class="discover" style="color: var(--red-label);" href="mailto:adanlug27@gmail.com?subject=Autocar%20Canc%C3%BAn">Preguntar por este proyecto →</a>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="img-wrap" style="background: var(--red-back);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilustración de un test vocacional y un embudo">
+          <circle cx="620" cy="380" r="150" fill="rgba(255,255,255,0.06)" />
+          <rect x="80" y="60" width="330" height="320" rx="22" fill="#faf5ef" />
+          <rect x="112" y="96" width="210" height="20" rx="10" fill="#14110f" />
+          <rect x="108" y="142" width="274" height="44" rx="22" fill="rgba(20,17,15,0.07)" />
+          <circle cx="132" cy="164" r="11" fill="none" stroke="rgba(20,17,15,0.35)" stroke-width="3"/>
+          <rect x="158" y="159" width="150" height="10" rx="5" fill="rgba(20,17,15,0.3)" />
+          <rect x="108" y="198" width="274" height="44" rx="22" fill="#d9643c" />
+          <circle cx="132" cy="220" r="11" fill="#fff" />
+          <rect x="158" y="215" width="180" height="10" rx="5" fill="#fff" />
+          <rect x="108" y="254" width="274" height="44" rx="22" fill="rgba(20,17,15,0.07)" />
+          <circle cx="132" cy="276" r="11" fill="none" stroke="rgba(20,17,15,0.35)" stroke-width="3"/>
+          <rect x="158" y="271" width="120" height="10" rx="5" fill="rgba(20,17,15,0.3)" />
+          <rect x="108" y="310" width="274" height="44" rx="22" fill="rgba(20,17,15,0.07)" />
+          <circle cx="132" cy="332" r="11" fill="none" stroke="rgba(20,17,15,0.35)" stroke-width="3"/>
+          <rect x="158" y="327" width="165" height="10" rx="5" fill="rgba(20,17,15,0.3)" />
+          <path d="M448 110 H640 L622 152 H466 Z" fill="#faf5ef"/>
+          <path d="M472 166 H616 L598 208 H490 Z" fill="#e8a07c"/>
+          <path d="M496 222 H592 L574 264 H514 Z" fill="#d9643c"/>
+          <circle cx="544" cy="318" r="30" fill="#fff" />
+          <path d="M530 318 L540 328 L559 308" fill="none" stroke="#6f1f22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="body">
+          <p class="tag-label" style="color: var(--red-front);">Empleo · Ene 2023 – Oct 2024</p>
+          <h3>Universidad Aztlán campus Cancún</h3>
+          <p class="role">Soporte técnico de redes y software</p>
+          <p>Desarrollé dos proyectos: una herramienta de orientación vocacional para prospectos, con embudo de ventas, y un sistema de asignación de horarios a docentes. Además, su sitio web y la plataforma Moodle (Suni Scholar).</p>
+          <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Moodle</span><span>Redes</span></div>
+          <a class="discover" style="color: var(--red-front);" href="mailto:adanlug27@gmail.com?subject=Universidad%20Aztl%C3%A1n">Preguntar por este proyecto →</a>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="img-wrap" style="background: var(--red-front);"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilustración de un sitio web con señal de internet">
+          <circle cx="600" cy="60" r="150" fill="rgba(255,255,255,0.08)" />
+          <rect x="110" y="80" width="390" height="280" rx="22" fill="#faf5ef" />
+          <circle cx="140" cy="110" r="7" fill="#d9643c" />
+          <circle cx="164" cy="110" r="7" fill="#d9643c" />
+          <circle cx="188" cy="110" r="7" fill="#d9643c" />
+          <rect x="140" y="145" width="200" height="22" rx="11" fill="#14110f" />
+          <rect x="140" y="185" width="300" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
+          <rect x="140" y="210" width="250" height="12" rx="6" fill="rgba(20,17,15,0.2)" />
+          <rect x="140" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.35)" />
+          <rect x="255" y="255" width="100" height="70" rx="12" fill="rgba(217,100,60,0.55)" />
+          <rect x="370" y="255" width="100" height="70" rx="12" fill="#d9643c" />
+          <circle cx="520" cy="310" r="92" fill="#14110f" />
+          <circle cx="520" cy="345" r="11" fill="#fff" />
+          <path d="M498 323 Q520 306.5 542 323" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M478 303 Q520 271.5 562 303" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M458 283 Q520 236.5 582 283" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
         <div class="body">
           <p class="tag-label" style="color: var(--red-front);">Freelance</p>
           <h3>Ginanet World</h3>
-          <p>Sitio web para una microempresa de servicios de internet y para Universidad Aztlán campus Cancún, cuidando SEO y experiencia de usuario.</p>
+          <p>Sitio web para una microempresa de servicios de internet, cuidando SEO y experiencia de usuario.</p>
           <div class="tags"><span>Web</span><span>SEO</span><span>UX</span></div>
-          <a class="discover" style="color: var(--red-front);" href="mailto:adanlug27@gmail.com?subject=GinanetWorld">Descubrir →</a>
+          <a class="discover" style="color: var(--red-front);" href="mailto:adanlug27@gmail.com?subject=GinanetWorld">Preguntar por este proyecto →</a>
         </div>
       </div>
       <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/autocar-main/700/440" alt="Autocar Cancún" /></div>
+        <div class="img-wrap" style="background: #d9643c;"><svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ilustración de una gráfica de crecimiento">
+          <circle cx="90" cy="390" r="170" fill="rgba(255,255,255,0.07)" />
+          <rect x="130" y="280" width="76" height="80" rx="14" fill="rgba(255,255,255,0.3)" />
+          <rect x="232" y="235" width="76" height="125" rx="14" fill="rgba(255,255,255,0.5)" />
+          <rect x="334" y="180" width="76" height="180" rx="14" fill="rgba(255,255,255,0.7)" />
+          <rect x="436" y="120" width="76" height="240" rx="14" fill="#faf5ef" />
+          <path d="M140 232 L270 188 L372 134 L520 70" fill="none" stroke="#14110f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M482 66 L522 68 L508 106" fill="none" stroke="#14110f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="100" y="362" width="450" height="8" rx="4" fill="rgba(255,255,255,0.45)" />
+          <circle cx="600" cy="230" r="34" fill="#14110f" />
+          <path d="M560 330 Q560 276 600 276 Q640 276 640 330 Z" fill="#14110f"/>
+        </svg></div>
         <div class="body">
-          <p class="tag-label" style="color: var(--red-hero);">Empleo</p>
-          <h3>Autocar Cancún</h3>
-          <p>Aplicación a medida para un negocio automotriz, con lógica de negocio en Go y SQL Server como motor de base de datos.</p>
-          <div class="tags"><span>Go</span><span>SQL Server</span><span>Full Stack</span></div>
-          <a class="discover" style="color: var(--red-hero);" href="mailto:adanlug27@gmail.com?subject=Autocar%20Canc%C3%BAn">Descubrir →</a>
-        </div>
-      </div>
-      <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/aztlan-vocacional/700/440" alt="Universidad Aztlán — Test vocacional" /></div>
-        <div class="body">
-          <p class="tag-label" style="color: var(--red-front);">Empleo</p>
-          <h3>Universidad Aztlán campus Cancún</h3>
-          <p>Test vocacional para estudiantes, pensado como embudo de ventas y como herramienta para identificar habilidades de los aspirantes. Incluye administración de redes y la plataforma Moodle (Suni Scholar).</p>
-          <div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Moodle</span><span>Redes</span></div>
-          <a class="discover" style="color: var(--red-front);" href="mailto:adanlug27@gmail.com?subject=Universidad%20Aztl%C3%A1n">Descubrir →</a>
-        </div>
-      </div>
-      <div class="exp-card">
-        <div class="img-wrap" data-parallax="0.4"><img src="https://picsum.photos/seed/grupo-ibeka/700/440" alt="Grupo IBEKA" /></div>
-        <div class="body">
-          <p class="tag-label" style="color: var(--red-collab, #b8262c);">Freelance</p>
+          <p class="tag-label" style="color: var(--red-label);">Freelance</p>
           <h3>Grupo IBEKA</h3>
           <p>Landing page empresarial de contacto para una consultora dedicada a impartir cursos de RH, Contaduría y Finanzas, enfocada en ayudar a escalar empresas.</p>
           <div class="tags"><span>Web</span><span>Landing Page</span><span>UX</span></div>
-          <a class="discover" style="color: var(--red-collab, #b8262c);" href="mailto:adanlug27@gmail.com?subject=Grupo%20IBEKA">Descubrir →</a>
+          <a class="discover" style="color: var(--red-label);" href="mailto:adanlug27@gmail.com?subject=Grupo%20IBEKA">Preguntar por este proyecto →</a>
         </div>
       </div>
     </div>
@@ -412,14 +568,22 @@
 </section>
 
 <section id="contact" class="contact">
+  <svg class="contact-slant" viewBox="0 0 280 440" aria-hidden="true"><path d="M110 26 Q116 4 140 4 H252 Q282 4 276 32 L190 440 H16 Q-4 440 2 420 Z" /></svg>
   <div class="contact-inner">
+    <svg class="contact-spark" viewBox="0 0 50 50" aria-hidden="true"><path d="M30 6 L36 20 M10 20 L25 29 M6 42 L20 43" /></svg>
     <p class="kicker" style="opacity:0.55;">Contacto</p>
     <h2>Hablemos de tu próximo proyecto.</h2>
-    <p>Estoy disponible para freelance y colaboraciones. Escríbeme y platicamos sobre tu idea, sin compromiso.</p>
+    <p>¿Tienes una idea o un sistema que mejorar? Cuéntame qué necesitas y vemos cómo resolverlo. Disponible para freelance y tiempo completo, desde Cancún o en remoto.</p>
+    <div class="services">
+      <div class="service"><h3>Sitios web y landing pages</h3><p>Páginas para presentar tu negocio, cuidando SEO y experiencia de usuario.</p></div>
+      <div class="service"><h3>Aplicaciones a la medida</h3><p>Sistemas con su interfaz, lógica de negocio y base de datos.</p></div>
+      <div class="service"><h3>Nube y despliegues</h3><p>Contenedores, CI/CD y publicación en AWS o Azure.</p></div>
+    </div>
     <div class="contact-links">
+      <a class="primary" href="https://wa.me/529881094076" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
       <a href="mailto:adanlug27@gmail.com">Email</a>
-      <a href="tel:+529881094076">Teléfono</a>
       <a href="https://github.com/AdanjML1" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ad%C3%A1n-m-lugo-16a170312" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
     <p class="contact-foot">© 2026 Adán de Jesús Moo Lugo</p>
   </div>
@@ -482,7 +646,11 @@
     skillDots.forEach((d, i) => d.classList.toggle('on', i === idx));
   }
   function jumpToSkill(i) {
-    cards[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    const card = cards[i];
+    if (!card) return;
+    // Mueve solo el carrusel: scrollIntoView también desplazaba la página.
+    const offset = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+    track.scrollBy({ left: offset - (track.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
   }
   skillDots.forEach((d) => {
     d.addEventListener('click', () => jumpToSkill(parseInt(d.dataset.skill, 10)));
@@ -496,14 +664,23 @@
   }, { root: track, threshold: [0.6] });
   cards.forEach((c) => skillIO.observe(c));
 
+  let pausedByUser = false;
+  function setPlaying(on) {
+    playBtn.classList.toggle('playing', on);
+    clearInterval(autoplayTimer);
+    if (on) autoplayTimer = setInterval(() => jumpToSkill((skillIndex + 1) % cards.length), 3200);
+  }
   playBtn.addEventListener('click', () => {
-    const playing = playBtn.classList.toggle('playing');
-    if (playing) {
-      autoplayTimer = setInterval(() => jumpToSkill((skillIndex + 1) % cards.length), 3200);
-    } else {
-      clearInterval(autoplayTimer);
-    }
+    const playing = playBtn.classList.contains('playing');
+    pausedByUser = playing;
+    setPlaying(!playing);
   });
+  // Arranca al verse el carrusel, salvo pausa manual o "reducir movimiento".
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([entry]) => {
+      if (!pausedByUser) setPlaying(entry.isIntersecting);
+    }, { threshold: 0.4 }).observe(track);
+  }
 })();
 </script>
 </body>
